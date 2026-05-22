@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>LA RELACIÓN ENTRE LA SUMA Y LA RESTA</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <!-- Confetti script -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <h1><i class="fa-solid fa-star"></i> LA RELACIÓN ENTRE LA SUMA Y LA RESTA <i class="fa-solid fa-star"></i></h1>
+            <button id="fullscreen-btn" class="icon-btn" title="Pantalla Completa"><i class="fa-solid fa-expand"></i></button>
+        </header>
+
+        <div class="game-area">
+            <div class="numbers-pool-container">
+                <h2>Toca un número y luego toca un hueco para colocarlo:</h2>
+                <div id="numbers-pool" class="numbers-pool">
+                    <!-- Draggable numbers will be injected here -->
+                </div>
+            </div>
+
+            <div class="equations-container">
+                <div class="equation-group addition-group">
+                    <div class="equation-row">
+                        <div class="dropzone" data-type="part"></div>
+                        <div class="operator">+</div>
+                        <div class="dropzone" data-type="part"></div>
+                        <div class="operator">=</div>
+                        <div class="dropzone" data-type="whole"></div>
+                    </div>
+                    <div class="equation-row">
+                        <div class="dropzone" data-type="part"></div>
+                        <div class="operator">+</div>
+                        <div class="dropzone" data-type="part"></div>
+                        <div class="operator">=</div>
+                        <div class="dropzone" data-type="whole"></div>
+                    </div>
+                </div>
+
+                <div class="equation-group subtraction-group">
+                    <div class="equation-row">
+                        <div class="dropzone" data-type="whole"></div>
+                        <div class="operator">-</div>
+                        <div class="dropzone" data-type="part"></div>
+                        <div class="operator">=</div>
+                        <div class="dropzone" data-type="part"></div>
+                    </div>
+                    <div class="equation-row">
+                        <div class="dropzone" data-type="whole"></div>
+                        <div class="operator">-</div>
+                        <div class="dropzone" data-type="part"></div>
+                        <div class="operator">=</div>
+                        <div class="dropzone" data-type="part"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="actions">
+                <button id="check-btn" class="action-btn primary"><i class="fa-solid fa-check"></i> ¡Comprobar!</button>
+                <button id="next-btn" class="action-btn secondary hidden">Siguiente <i class="fa-solid fa-arrow-right"></i></button>
+            </div>
+
+            <div id="message-container" class="message-container"></div>
+        </div>
+    </div>
+    
+    <!-- Audio elements -->
+    <audio id="sound-success" src="https://assets.mixkit.co/active_storage/sfx/2000/2000-preview.mp3" preload="auto"></audio>
+    <audio id="sound-error" src="https://assets.mixkit.co/active_storage/sfx/2003/2003-preview.mp3" preload="auto"></audio>
+    <audio id="sound-drop" src="https://assets.mixkit.co/active_storage/sfx/2568/2568-preview.mp3" preload="auto"></audio>
+
+    <script src="script.js"></script>
+</body>
+</html>
